@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collin Ville | A Place to Grow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper:#f2f0e9;
+  --ink:#292b25;
+  --olive:#777b61;
+  --muted:#77766d;
+  --line:#d5d1c6;
+  --dark:#272a24;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+img{width:100%;height:100%;object-fit:cover;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.serif{font-family:'Playfair Display',serif;font-weight:400}
+.wrap{width:min(1320px,90%);margin:auto}
+.section{padding:110px 0}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--olive);font-weight:700}
+.heading{font:400 clamp(38px,5.3vw,72px)/1.08 'Playfair Display',serif;letter-spacing:-1.5px}
+.copy{font-size:14px;line-height:1.95;color:var(--muted);max-width:500px}
+.photo{overflow:hidden;background:#d8d4c9}
+.photo img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.photo:hover img{transform:scale(1.035)}
+.rule{height:1px;background:var(--line);width:100%}
+
+/* HERO */
+
+.hero{min-height:100svh;position:relative;overflow:hidden;background:#242720;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:35px 5%}
+.hero-slides,.hero-slide{position:absolute;inset:0}
+.hero-slide{opacity:0;transition:opacity .7s ease}
+.hero-slide.active{opacity:1}
+.hero-slide img{transform:scale(1.05);transition:transform 2.5s ease}
+.hero-slide.active img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,19,15,.78),rgba(15,19,15,.27) 72%,rgba(15,19,15,.08));pointer-events:none}
+.brand{position:relative;z-index:5;margin-bottom:48px}
+.brand strong{font:400 25px 'Playfair Display',serif;letter-spacing:3px}
+.brand small{display:block;font-size:8px;letter-spacing:4px;margin-top:7px;color:#e5e4dc}
+.brand .tagline{font-size:9px;letter-spacing:3px;margin-top:9px;color:#e5ddca}
+.hero-copy{position:relative;z-index:3;margin-left:4%;margin-top:auto;margin-bottom:44px;max-width:780px}
+.hero-copy .kicker{color:#e5ddca;margin-bottom:20px}
+.hero h1{font:400 clamp(46px,7.2vw,96px)/1.03 'Playfair Display',serif;letter-spacing:-2px;margin:0 0 25px}
+.hero-copy p{font-size:14px;line-height:1.9;color:#e5e4dc;max-width:480px;margin-bottom:30px}
+.cta{display:inline-flex;gap:25px;align-items:center;background:var(--paper);color:var(--ink);padding:17px 23px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--paper);transition:.3s}
+.cta:hover{background:transparent;color:white}
+.hero-bottom{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.slide-indicator{display:flex;align-items:center;gap:15px}
+.slide-line{width:100px;height:1px;background:#777;position:relative}
+.slide-line span{height:1px;width:0;background:white;display:block}
+.slide-line span.play{width:100%;transition:width 2s linear}
+
+/* INTRO */
+
+.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:8%;align-items:center}
+.intro-image{height:650px;position:relative}
+.intro-caption{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:12px 17px;font-size:9px;letter-spacing:1px}
+.intro-text{padding:40px 0}
+.intro-text .heading{margin:23px 0}
+.signature{font:italic 17px 'Playfair Display',serif;color:var(--olive);margin-top:30px}
+
+/* FAMILY STORY */
+
+.story{background:#e7e4da}
+.story-head{max-width:750px;margin:0 auto 65px;text-align:center}
+.story-head .heading{margin:22px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.story-card:nth-child(2){margin-top:100px}
+.story-image{height:460px}
+.story-card h3{font:400 31px 'Playfair Display',serif;margin:25px 0 12px}
+.story-card p{font-size:13px;line-height:1.9;color:var(--muted);max-width:440px}
+
+/* WIDE STORY */
+
+.wide-story{height:680px;position:relative;color:white;display:flex;align-items:center}
+.wide-story>img{position:absolute;inset:0}
+.wide-story:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171b16d9,#171b1640)}
+.wide-copy{position:relative;z-index:2;width:min(650px,80%);margin-left:10%}
+.wide-copy .kicker{color:#d8d0bb}
+.wide-copy .heading{margin:24px 0}
+.wide-copy p{font-size:14px;line-height:1.9;color:#e5e4dc;max-width:470px}
+
+/* SHARED FADE SLIDESHOW */
+
+.fade-show{position:relative;overflow:hidden;background:#d4d0c6}
+.fade-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s ease}
+.fade-slide.active{opacity:1;visibility:visible}
+.fade-slide img{transition:transform 7s ease;transform:scale(1.04)}
+.fade-slide.active img{transform:scale(1)}
+.fade-overlay{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(20,23,18,.7))}
+.fade-caption{position:absolute;z-index:2;left:7%;bottom:9%;color:white;max-width:600px}
+.fade-caption .kicker{color:#e2ddc9}
+.fade-caption h3{font:400 clamp(30px,4vw,54px)/1.1 'Playfair Display',serif;margin:15px 0}
+.fade-caption p{font-size:13px;line-height:1.8;color:#e8e7df;max-width:440px}
+.fade-count{position:absolute;right:6%;bottom:8%;z-index:3;color:white;font-size:10px;letter-spacing:2px}
+.fade-progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#ffffff35;z-index:3}
+.fade-progress span{display:block;width:0;height:100%;background:white}
+.fade-progress span.play{width:100%;transition:width 5.5s linear}
+
+/* AMENITIES */
+
+.amenity-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+.amenity-show{height:560px}
+.amenity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px}
+.amenity-card{background:transparent;border:0;text-align:left;padding:0;color:inherit}
+.amenity-card .photo{height:165px;position:relative}
+.amenity-card.active .photo{outline:2px solid var(--olive);outline-offset:3px}
+.amenity-card .kicker{font-size:9px;margin-top:14px;display:block}
+.amenity-card h4{font:400 18px 'Playfair Display',serif;margin-top:5px;color:var(--ink)}
+.source-note{font-size:10px;line-height:1.7;color:var(--muted);margin-top:22px}
+
+/* COMMUNITY */
+
+.community{background:#e7e4da}
+.community-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:7%;align-items:center}
+.community-copy .heading{margin:23px 0}
+.community-large{height:600px}
+
+/* HOMES */
+
+.homes-head{max-width:760px;margin-bottom:55px}
+.homes-head .heading{margin:20px 0}
+.model{border-top:1px solid var(--line);padding:40px 0 55px}
+.model:last-of-type{padding-bottom:0}
+.model-top{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:24px}
+.model-name{font:400 42px 'Playfair Display',serif}
+.model-sub{font-size:10px;letter-spacing:2px;color:var(--olive);text-transform:uppercase;margin-top:9px}
+.model-price{text-align:right}
+.model-price strong{font:400 28px 'Playfair Display',serif;color:var(--ink);display:block;margin-top:6px}
+.model-gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.model-gallery .photo{height:440px}
+.model-info{display:flex;gap:35px;flex-wrap:wrap;margin-top:22px}
+.model-info span{font-size:12px;color:var(--muted)}
+.model-info strong{font-size:15px;color:var(--ink);display:block;margin-bottom:5px}
+
+/* FLOOR PLANS */
+
+.plans{background:#292c25;color:white}
+.plans .kicker{color:#c5c1a9}
+.plans-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.plans .copy{color:#bcbdb4}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.plan-card{background:#f2f0e9;color:var(--ink);padding:15px}
+.plan-card img{height:430px;object-fit:contain;background:#ebe8df;cursor:zoom-in}
+.plan-card h3{font:400 27px 'Playfair Display',serif;margin:20px 8px 6px}
+.plan-card p{font-size:11px;color:var(--muted);margin:0 8px 10px}
+.plan-disclaimer{font-size:11px;line-height:1.8;color:#c1c2b8;margin-top:25px}
+
+/* INTERIORS */
+
+.interior-head{max-width:690px;margin-bottom:40px}
+.interior-gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:13px}
+.interior-gallery .photo{height:390px}
+.interior-note{font-size:10px;color:var(--muted);margin-top:17px}
+
+/* LOCATION SLIDESHOW */
+
+.location{background:#e7e4da}
+.location-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;align-items:center}
+.location-show{height:570px}
+.location-copy .heading{margin:22px 0}
+.location-description{font-size:13px;line-height:1.9;color:var(--muted);margin-top:15px;max-width:480px}
+.location-dots{display:flex;gap:9px;margin-top:25px}
+.location-dot{width:7px;height:7px;border:0;border-radius:50%;background:#bcb8ad;padding:0}
+.location-dot.active{background:var(--olive);transform:scale(1.25)}
+.location-caption{position:absolute;z-index:2;left:7%;right:7%;bottom:9%;color:white}
+.location-caption .kicker{color:#e2ddc9}
+.location-caption h3{font:400 36px 'Playfair Display',serif;margin:12px 0 5px}
+.location-caption p{font-size:11px;letter-spacing:1px;color:#e8e7df}
+.map-link{display:inline-block;margin-top:25px;border-bottom:1px solid var(--olive);padding-bottom:7px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+
+/* CLOSING */
+
+.closing{height:570px;position:relative;display:grid;place-items:center;color:white;text-align:center}
+.closing img{position:absolute;inset:0}
+.closing:after{content:"";position:absolute;inset:0;background:#171b1685}
+.closing-content{position:relative;z-index:2;width:min(720px,85%)}
+.closing-content .kicker{color:#ddd5c1}
+.closing-content .heading{margin:22px 0}
+
+/* INQUIRY */
+
+.inquiry-modal{position:fixed;inset:0;z-index:200;background:rgba(20,22,18,.72);display:none;place-items:center;padding:22px;backdrop-filter:blur(5px)}
+.inquiry-modal.open{display:grid}
+.inquiry-panel{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--paper);padding:clamp(28px,5vw,58px);box-shadow:0 25px 90px #0005}
+.inquiry-close{position:absolute;right:22px;top:18px;border:0;background:none;color:var(--ink);font-size:30px}
+.inquiry-panel .heading{font-size:clamp(36px,5vw,58px);margin:16px 35px 14px 0}
+.inquiry-panel .copy{margin-bottom:28px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.form input,.form textarea,.form select{width:100%;background:transparent;border:0;border-bottom:1px solid #bcb8ad;padding:15px 2px;border-radius:0;outline:0;font-size:13px;color:var(--ink)}
+.form textarea{height:95px;resize:vertical;grid-column:1/-1}
+.form select,.form button,.form .status{grid-column:1/-1}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--olive)}
+.form button{justify-self:start;border:1px solid var(--ink);background:var(--ink);color:white;padding:17px 25px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.form button:disabled{opacity:.55;cursor:wait}
+.status{font-size:12px;color:var(--olive);line-height:1.7;min-height:18px}
+.thank-you{display:none;text-align:center;padding:30px 5px}
+.thank-you.show{display:block}
+.thank-you .heading{margin:18px 0}
+.thank-you p{font-size:14px;line-height:1.9;color:var(--muted);max-width:470px;margin:0 auto}
+.thank-you button{margin-top:28px;background:var(--ink);color:white;border:1px solid var(--ink);padding:15px 25px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+
+/* FOOTER + REVEAL */
+
+footer{background:#292c25;color:white;padding:42px 5%;display:flex;justify-content:space-between;gap:20px;align-items:center}
+footer strong{font:400 24px 'Playfair Display',serif;letter-spacing:2px}
+footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin-top:8px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;background:#111e;z-index:99;display:none;place-items:center;padding:5%}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:90vh;object-fit:contain}
+.lightbox button{position:absolute;right:25px;top:20px;color:white;background:none;border:0;font-size:32px}
+
+@media(max-width:950px){
+ .amenity-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:800px){
+ .section{padding:78px 0}
+ .hero{padding:25px 7%}
+ .hero-copy{margin-left:0;margin-bottom:35px}
+ .hero h1{font-size:clamp(44px,10.5vw,72px)}
+ .intro,.community-layout,.location-layout{grid-template-columns:1fr;gap:35px}
+ .intro-image,.community-large{height:430px}
+ .story-grid{gap:20px}
+ .story-card:nth-child(2){margin-top:70px}
+ .story-image{height:320px}
+ .wide-story{height:600px}
+ .amenity-head,.plans-head{display:block}
+ .amenity-head .copy,.plans-head .copy{margin-top:20px}
+ .amenity-show{height:470px}
+ .model-gallery .photo{height:320px}
+ .plan-card img{height:320px}
+ .interior-gallery{grid-template-columns:1fr 1fr}
+ .interior-gallery .photo{height:260px}
+ .location-show{height:440px}
+}
+
+@media(max-width:600px){
+ .form{grid-template-columns:1fr}
+ .form input,.form select,.form textarea,.form button,.form .status{grid-column:1}
+ .inquiry-panel{padding:34px 24px}
+}
+
+@media(max-width:500px){
+ .story-grid,.plan-grid{grid-template-columns:1fr}
+ .story-card:nth-child(2){margin-top:30px}
+ .story-image{height:350px}
+ .amenity-show{height:390px}
+ .amenity-grid{grid-template-columns:repeat(2,1fr)}
+ .amenity-card .photo{height:135px}
+ .fade-caption h3{font-size:31px}
+ .fade-caption p{font-size:11px}
+ .model-top{display:block}
+ .model-price{text-align:left;margin-top:14px}
+ .model-name{font-size:35px}
+ .model-gallery{grid-template-columns:1fr}
+ .model-gallery .photo{height:290px}
+ .model-info{gap:20px}
+ .plan-card img{height:280px}
+ .interior-gallery{grid-template-columns:1fr 1fr}
+ .interior-gallery .photo{height:180px}
+ .location-show{height:380px}
+ .location-caption h3{font-size:28px}
+ footer{display:block}
+ footer small:last-child{margin-top:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO: AUTOMATIC FADE, NO ARROW BUTTONS -->
+
+<header class="hero" id="top">
+
+  <div class="brand">
+    <strong>COLLIN VILLE</strong>
+    <small>KAWIT · CAVITE</small>
+    <small class="tagline">THE HOME YOU CAN MAKE YOUR OWN</small>
+  </div>
+
+  <div class="hero-slides">
+    <div class="hero-slide active">
+      <img src="https://lh3.googleusercontent.com/d/1ckjfMq12iMWxRB0eW-zTLfNcQzEYpNgW=w2000" alt="A Place to Grow">
+    </div>
+    <div class="hero-slide">
+      <img src="https://lh3.googleusercontent.com/d/1q4FW9CDqRh1v_fAsETb3UtFy3V-coVfK=w2000" alt="The Home You Can Make Your Own">
+    </div>
+    <div class="hero-slide">
+      <img src="https://lh3.googleusercontent.com/d/1Yw88nOYbSzF_5i6RzRCNNdRvYlYVwfaE=w2000" alt="Your Next Chapter">
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <div class="kicker" id="heroKicker">A PLACE TO GROW</div>
+    <h1 id="heroTitle">A home for the life you're building.</h1>
+    <p id="heroDescription">
+      The familiar faces, the little celebrations, and the everyday
+      moments that make coming home feel different.
+    </p>
+    <a href="#" class="cta" data-open-inquiry>
+      Let's get to know Collin Ville <span>↗</span>
+    </a>
+  </div>
+
+  <div class="hero-bottom">
+    <span>BATONG DALIG · KAWIT · CAVITE</span>
+    <div class="slide-indicator">
+      <span id="slideCount">01 / 03</span>
+      <div class="slide-line"><span id="slideProgress"></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+
+<section class="section">
+  <div class="wrap intro">
+    <div class="photo intro-image reveal">
+      <img src="https://lh3.googleusercontent.com/d/1bIrIiAH8-Ffa3a5rOxkWzVIqTnRjIa-7=w1400" alt="It's nice to have somewhere that feels like home">
+      <div class="intro-caption">A HOME THAT FEELS LIKE YOUR OWN</div>
+    </div>
+    <div class="intro-text reveal">
+      <div class="kicker">IT STARTS WITH A FEELING</div>
+      <h2 class="heading">It's nice to have somewhere that feels like home.</h2>
+      <p class="copy">
+        Somewhere to enjoy a quiet morning, share meals with the
+        family, and make memories without having to plan anything
+        special. Sometimes, the best parts of life happen on ordinary days.
+      </p>
+      <div class="signature">A little more room for life.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY STORY -->
+
+<section class="section story">
+  <div class="wrap">
+    <div class="story-head reveal">
+      <div class="kicker">THE LITTLE THINGS ADD UP</div>
+      <h2 class="heading">One day, these ordinary moments become your favorite memories.</h2>
+      <p class="copy" style="margin:20px auto">
+        The weekend breakfasts, the kids playing, the family gatherings,
+        and the evenings when everyone is finally home.
+      </p>
+    </div>
+
+    <div class="story-grid">
+      <article class="story-card reveal">
+        <div class="photo story-image">
+          <img src="https://lh3.googleusercontent.com/d/1eatxkbRM5Jl32e_pMEUK4ZIwsT02_hhW=w1200" alt="More time with your people">
+        </div>
+        <h3>More time with your people.</h3>
+        <p>More dinners together, more conversations, and more reasons to gather around the table.</p>
+      </article>
+
+      <article class="story-card reveal">
+        <div class="photo story-image">
+          <img src="https://lh3.googleusercontent.com/d/13S-G1gGMcCcYGrrYzgDli57FFPHqQFdE=w1200" alt="Space for them to grow">
+        </div>
+        <h3>Space for them to grow.</h3>
+        <p>Childhood is made up of little things. A place to play, learn, make friends, and feel at home.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WIDE STORY -->
+
+<section class="wide-story">
+  <img src="https://lh3.googleusercontent.com/d/1RamVBNXmC7YvU4xqDGDz5VbsY5xwspk-=w2000" alt="After a busy day, it's good to know where you belong">
+  <div class="wide-copy reveal">
+    <div class="kicker">A PLACE TO COME BACK TO</div>
+    <h2 class="heading">After a busy day, it's good to know where you belong.</h2>
+    <p>
+      Work, school, errands, and all the things that fill your day.
+      Having a comfortable place to return to makes the little things feel even better.
+    </p>
+  </div>
+</section>
+
+<!-- AMENITIES: FULL FADE SLIDESHOW + 5 PHOTO CARDS -->
+
+<section class="section">
+  <div class="wrap">
+
+    <div class="amenity-head reveal">
+      <div>
+        <div class="kicker">LIFE AROUND THE NEIGHBORHOOD</div>
+        <h2 class="heading" style="margin-top:20px">A little more to enjoy outside your home.</h2>
+      </div>
+      <p class="copy">
+        A community is also about the shared spaces, the daily walks,
+        and the little activities that bring neighbors together.
+      </p>
+    </div>
+
+    <div class="amenity-show fade-show reveal" id="amenityShow">
+
+      <div class="fade-slide active">
+        <img src="https://lh3.googleusercontent.com/d/1czYxFhgTiz_zqpLFuj7QgTCZA2_stEPp=w1600" alt="Community spaces">
+        <div class="fade-overlay"></div>
+        <div class="fade-caption">
+          <div class="kicker">ROOM TO CONNECT</div>
+          <h3>Community spaces</h3>
+          <p>Places to meet, spend time, and enjoy the neighborhood around you.</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1PPnKGfdH3SpiFwndVM0iz1XwgsTObNnh=w1600" alt="Basketball court">
+        <div class="fade-overlay"></div>
+        <div class="fade-caption">
+          <div class="kicker">STAY ACTIVE</div>
+          <h3>Basketball court</h3>
+          <p>A space for friendly games, movement, and a little neighborhood fun.</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1vjTtfPa8xz6_LM4cDHyE2FUHoOXAYUMj=w1600" alt="Jogging path">
+        <div class="fade-overlay"></div>
+        <div class="fade-caption">
+          <div class="kicker">ENJOY THE OUTDOORS</div>
+          <h3>Jogging path</h3>
+          <p>Make room for a morning walk or a little time outside.</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1M6g35g_HfRmU41KCULeUmThGdWLywiES=w1600" alt="Parks and playgrounds">
+        <div class="fade-overlay"></div>
+        <div class="fade-caption">
+          <div class="kicker">ROOM TO PLAY</div>
+          <h3>Parks and playgrounds</h3>
+          <p>Little moments of play can become the memories they carry with them.</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1CK45xwHHyqNwnIS6pQVFIgPwPrhmUZuB=w1600" alt="24/7 Security">
+        <div class="fade-overlay"></div>
+        <div class="fade-caption">
+          <div class="kicker">PEACE OF MIND</div>
+          <h3>24/7 Security</h3>
+          <p>A gated entrance and round-the-clock security so your family feels safe at home.</p>
+        </div>
+      </div>
+
+      <div class="fade-count" id="amenityCount">01 / 05</div>
+      <div class="fade-progress"><span id="amenityProgress"></span></div>
+    </div>
+
+    <div class="amenity-grid reveal" id="amenityCards">
+      <button type="button" class="amenity-card active" aria-label="Show Community spaces">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1czYxFhgTiz_zqpLFuj7QgTCZA2_stEPp=w800" alt="Community spaces">
+        </div>
+        <span class="kicker">01 · CONNECT</span>
+        <h4>Community spaces</h4>
+      </button>
+
+      <button type="button" class="amenity-card" aria-label="Show Basketball court">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1PPnKGfdH3SpiFwndVM0iz1XwgsTObNnh=w800" alt="Basketball court">
+        </div>
+        <span class="kicker">02 · ACTIVE</span>
+        <h4>Basketball court</h4>
+      </button>
+
+      <button type="button" class="amenity-card" aria-label="Show Jogging path">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1vjTtfPa8xz6_LM4cDHyE2FUHoOXAYUMj=w800" alt="Jogging path">
+        </div>
+        <span class="kicker">03 · OUTDOORS</span>
+        <h4>Jogging path</h4>
+      </button>
+
+      <button type="button" class="amenity-card" aria-label="Show Parks and playgrounds">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1M6g35g_HfRmU41KCULeUmThGdWLywiES=w800" alt="Parks and playgrounds">
+        </div>
+        <span class="kicker">04 · PLAY</span>
+        <h4>Parks and playgrounds</h4>
+      </button>
+
+      <button type="button" class="amenity-card" aria-label="Show 24/7 Security">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1CK45xwHHyqNwnIS6pQVFIgPwPrhmUZuB=w800" alt="24/7 Security">
+        </div>
+        <span class="kicker">05 · SAFETY</span>
+        <h4>24/7 Security</h4>
+      </button>
+    </div>
+
+    <p class="source-note">
+      Features are based on available historical Collin Ville project listings.
+      Images in this slideshow are illustrative, not verified photographs
+      of the actual subdivision facilities. Confirm current facilities with project management.
+    </p>
+
+  </div>
+</section>
+
+<!-- COMMUNITY FEEL -->
+
+<section class="section community">
+  <div class="wrap community-layout">
+    <div class="community-copy reveal">
+      <div class="kicker">A NEIGHBORHOOD TO GROW IN</div>
+      <h2 class="heading">It's the people and the place that make it special.</h2>
+      <p class="copy">
+        The friendly greetings, familiar faces, and little routines
+        that make a neighborhood feel more personal. It's not just
+        about having a house. It's about having a place where your
+        family can build a life.
+      </p>
+    </div>
+    <div class="photo community-large reveal">
+      <img src="https://lh3.googleusercontent.com/d/15imGqvE2VxOaxS8Zv2p43xMzs1ptOEiZ=w1400" alt="It's the people and the place that make it special">
+    </div>
+  </div>
+</section>
+
+<!-- HOUSE MODELS -->
+
+<section class="section" id="homes">
+  <div class="wrap">
+
+    <div class="homes-head reveal">
+      <div class="kicker">GET TO KNOW THE HOMES</div>
+      <h2 class="heading">A closer look at the homes of Collin Ville.</h2>
+      <p class="copy" style="margin-top:20px">
+        Every family has a different idea of home. Explore the available
+        model references and see which layout might work for your everyday life.
+      </p>
+    </div>
+
+    <article class="model reveal">
+      <div class="model-top">
+        <div>
+          <div class="model-name">Jenica Model</div>
+          <div class="model-sub">Single-attached · Two-storey</div>
+        </div>
+        <div class="model-price">
+          <div class="kicker">MODEL 01 · REFERENCE PRICE</div>
+          <strong>₱2.85M – ₱5.96M</strong>
+        </div>
+      </div>
+
+      <div class="model-gallery">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1ydLmUaLL67paB7IwZ_6EiqNul9we3nbj=w1400" alt="Jenica Model view 1">
+        </div>
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1-vZx6Uu7I9qkgRrm-2PxRy5TTvw-6gg7=w1400" alt="Jenica Model view 2">
+        </div>
+      </div>
+
+      <div class="model-info">
+        <div><strong>₱2.85M – ₱5.96M</strong><span>Indicative listing price</span></div>
+        <div><strong>50 sqm</strong><span>Reported floor area</span></div>
+        <div><strong>60 sqm</strong><span>Reported lot area</span></div>
+        <div><strong>2</strong><span>Bedrooms</span></div>
+        <div><strong>2</strong><span>Toilet & bath</span></div>
+      </div>
+
+      <p class="source-note">Historical and resale listing price range. Please inquire for current TCP, payment terms, and unit availability.</p>
+    </article>
+
+    <article class="model reveal">
+      <div class="model-top">
+        <div>
+          <div class="model-name">Joey Model</div>
+          <div class="model-sub">Single-attached · Trellis option</div>
+        </div>
+        <div class="model-price">
+          <div class="kicker">MODEL 02 · REFERENCE PRICE</div>
+          <strong>₱2.93M – ₱3.65M</strong>
+        </div>
+      </div>
+
+      <div class="model-gallery">
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1PiT5w2KqW8Y7cVrYfMfqKPl2bDS2RVNZ=w1400" alt="Joey Model view 1">
+        </div>
+        <div class="photo">
+          <img src="https://lh3.googleusercontent.com/d/1NRIWBdhZDhD6KMWAUnRBsVVrbq_efJ8i=w1400" alt="Joey Model view 2">
+        </div>
+      </div>
+
+      <div class="model-info">
+        <div><strong>₱2.93M – ₱3.65M</strong><span>Indicative listing price</span></div>
+        <div><strong>60 sqm</strong><span>Reported floor area</span></div>
+        <div><strong>60 sqm</strong><span>Reported lot area</span></div>
+        <div><strong>2</strong><span>Bedrooms in listing</span></div>
+        <div><strong>2</strong><span>Toilet & bath in listing</span></div>
+      </div>
+
+      <p class="source-note">Historical and resale listing price range. Model variants, current TCP, and actual unit details should be verified.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- FLOOR PLANS -->
+
+<section class="section plans" id="floorplans">
+  <div class="wrap">
+    <div class="plans-head reveal">
+      <div>
+        <div class="kicker">SEE HOW THE SPACE COMES TOGETHER</div>
+        <h2 class="heading" style="margin-top:20px">A look at the floor plans.</h2>
+      </div>
+      <p class="copy">Explore the photographed original plan boards for the Jenica and Joey models.</p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-card reveal">
+        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1Z0BcPVP8PuXODhj8oRRFwYYOl7YqEV4i=w1400" alt="Jenica model floor plan">
+        <h3>Jenica B Model</h3>
+        <p>Ask for the latest ground floor and second floor layout.</p>
+      </div>
+
+      <div class="plan-card reveal">
+        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1UT8wLqSs15YBzLyYgwaSeE7P7XhhyphW=w1400" alt="Joey model floor plan">
+        <h3>Joey B Model</h3>
+        <p>Ask for the latest ground floor and second floor layout.</p>
+      </div>
+    </div>
+
+    <p class="plan-disclaimer">
+      Floor plan images are from historical listing materials.
+      Confirm dimensions and actual deliverables with the developer
+      before making a purchase decision.
+    </p>
+  </div>
+</section>
+
+<!-- INTERIOR INSPIRATION -->
+
+<section class="section">
+  <div class="wrap">
+    <div class="interior-head reveal">
+      <div class="kicker">PICTURE YOUR EVERYDAY LIFE</div>
+      <h2 class="heading" style="margin-top:20px">A little inspiration for your future space.</h2>
+      <p class="copy" style="margin-top:20px">
+        A cozy living area, a dining space for family meals,
+        and a room that slowly becomes your favorite corner.
+      </p>
+    </div>
+
+    <div class="interior-gallery">
+      <div class="photo reveal">
+        <img src="https://lh3.googleusercontent.com/d/1hE5TfbeSJu0Yxs9nm2FTLD4b_EGu02ut=w1200" alt="Interior design inspiration 1">
+      </div>
+      <div class="photo reveal">
+        <img src="https://lh3.googleusercontent.com/d/1i2JeizqYLLlCE4vbJzi8FppizkPm3thy=w1200" alt="Interior design inspiration 2">
+      </div>
+      <div class="photo reveal">
+        <img src="https://lh3.googleusercontent.com/d/1KESuCPjid3i-hYF3yTDYoDwRDzKlPAx4=w1200" alt="Interior design inspiration 3">
+      </div>
+    </div>
+
+    <p class="interior-note">Interior images are design inspiration only and do not represent the actual standard unit finish or turnover.</p>
+  </div>
+</section>
+
+<!-- LOCATION: AUTOMATIC FADE SLIDESHOW -->
+
+<section class="section location" id="location">
+  <div class="wrap location-layout">
+
+    <div class="location-show fade-show reveal" id="locationShow">
+
+      <div class="fade-slide active">
+        <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=85" alt="Shopping mall lifestyle">
+        <div class="fade-overlay"></div>
+        <div class="location-caption">
+          <div class="kicker">SHOPPING & DINING</div>
+          <h3>Ayala Malls Evo City</h3>
+          <p>AN ESTABLISHED DESTINATION IN KAWIT</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Dining and lifestyle destination">
+        <div class="fade-overlay"></div>
+        <div class="location-caption">
+          <div class="kicker">SHOPPING & ESSENTIALS</div>
+          <h3>Mana Town Center</h3>
+          <p>LOCAL RETAIL AND EVERYDAY STOPS</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Retail and shopping">
+        <div class="fade-overlay"></div>
+        <div class="location-caption">
+          <div class="kicker">RETAIL & SERVICES</div>
+          <h3>Lokal Mall Kawit</h3>
+          <p>ANOTHER LOCAL DESTINATION</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1WV6F34i7y5ZF6LVRuKPDi6e40QEVdyL3=w1200" alt="Aguinaldo Shrine">
+        <div class="fade-overlay"></div>
+        <div class="location-caption">
+          <div class="kicker">HISTORY & HERITAGE</div>
+          <h3>Aguinaldo Shrine</h3>
+          <p>A LANDMARK IN KAWIT, CAVITE</p>
+        </div>
+      </div>
+
+      <div class="fade-slide">
+        <img src="https://lh3.googleusercontent.com/d/1qRg96UP8Jn9X-QbkKOlcPU90WixQ-Tqu=w1200" alt="St. Mary Magdalene Church">
+        <div class="fade-overlay"></div>
+        <div class="location-caption">
+          <div class="kicker">HERITAGE & WORSHIP</div>
+          <h3>St. Mary Magdalene Church</h3>
+          <p>A HISTORIC KAWIT LANDMARK</p>
+        </div>
+      </div>
+
+      <div class="fade-count" id="locationCount">01 / 05</div>
+      <div class="fade-progress"><span id="locationProgress"></span></div>
+    </div>
+
+    <div class="location-copy reveal">
+      <div class="kicker">AROUND KAWIT, CAVITE</div>
+      <h2 class="heading">Keep the places you need within reach.</h2>
+      <p class="location-description">
+        Collin Ville is located in Batong Dalig, Kawit,
+        along the Centennial Road corridor. Get to know
+        some established destinations around the municipality.
+      </p>
+
+      <div class="location-dots" id="locationDots">
+        <button type="button" class="location-dot active" aria-label="Show Evo City"></button>
+        <button type="button" class="location-dot" aria-label="Show Mana Town Center"></button>
+        <button type="button" class="location-dot" aria-label="Show Lokal Mall"></button>
+        <button type="button" class="location-dot" aria-label="Show Aguinaldo Shrine"></button>
+        <button type="button" class="location-dot" aria-label="Show St. Mary Magdalene Church"></button>
+      </div>
+
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Collin+Ville+Batong+Dalig+Kawit+Cavite" target="_blank" rel="noopener">
+        Explore Collin Ville on Google Maps ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOSING: NO REACH OUT BUTTON -->
+
+<section class="closing">
+  <img src="https://lh3.googleusercontent.com/d/16N6lBKRPvXjFKqzjhIWXfh__sk5ViO9V=w2000" alt="Maybe this is where your family's next story begins">
+  <div class="closing-content reveal">
+    <div class="kicker">YOUR NEXT CHAPTER</div>
+    <h2 class="heading">Maybe this is where your family's next story begins.</h2>
+  </div>
+</section>
+
+<!-- INQUIRY POPUP -->
+
+<div class="inquiry-modal" id="inquiryModal" aria-hidden="true">
+  <div class="inquiry-panel" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+
+    <button class="inquiry-close" type="button" id="closeInquiry" aria-label="Close inquiry form">×</button>
+
+    <div id="inquiryFormView">
+      <div class="kicker">LET'S HAVE A CONVERSATION</div>
+      <h2 class="heading" id="inquiryTitle">Let's get to know what you're looking for.</h2>
+      <p class="copy">Tell us a little about what you'd like to know. We'll get back to you with the details.</p>
+
+      <form class="form" id="inquiryForm">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <input name="phone" type="tel" placeholder="Contact number">
+
+        <select name="interest">
+          <option value="">What would you like to know?</option>
+          <option>Jenica Model</option>
+          <option>Joey Model</option>
+          <option>Available units and pricing</option>
+          <option>Schedule a site visit</option>
+          <option>General inquiry</option>
+        </select>
+
+        <textarea name="message" placeholder="Write your message here..." required></textarea>
+        <button type="submit" id="submitButton">Send an inquiry ↗</button>
+        <div class="status" id="formStatus" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="thank-you" id="thankYouView">
+      <div class="kicker">MESSAGE RECEIVED</div>
+      <h2 class="heading">Thank you for reaching out.</h2>
+      <p>We've received your inquiry. Our team will be in touch with you soon. We appreciate your interest in Collin Ville.</p>
+      <button type="button" id="thankYouClose">Back to Collin Ville</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div>
+    <strong>COLLIN VILLE</strong>
+    <small>BATONG DALIG · KAWIT · CAVITE</small>
+  </div>
+  <small>A PLACE TO GROW.</small>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button type="button" id="closeLightbox" aria-label="Close image">×</button>
+  <img id="lightboxImage" alt="Enlarged image">
+</div>
+
+<script>
+
+/* HERO AUTOMATIC SLIDESHOW */
+
+const heroSlides = [...document.querySelectorAll('.hero-slide')];
+
+const heroTexts = [
+  {
+    kicker:'A PLACE TO GROW',
+    title:"A home for the life you're building.",
+    description:"The familiar faces, the little celebrations, and the everyday moments that make coming home feel different."
+  },
+  {
+    kicker:'ROOM FOR WHAT MATTERS',
+    title:"Room for the moments that matter.",
+    description:"A place to share meals, spend time together, and enjoy the little things that make a family feel at home."
+  },
+  {
+    kicker:'YOUR NEXT CHAPTER',
+    title:"A place where memories begin.",
+    description:"Every family has a story. Maybe this is the place where your next chapter starts."
+  }
+];
+
+let heroIndex = 0;
+const HERO_DURATION = 2000;
+
+function showHeroSlide(index) {
+  heroSlides.forEach(slide => slide.classList.remove('active'));
+
+  heroIndex = (index + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIndex].classList.add('active');
+
+  document.getElementById('heroKicker').textContent = heroTexts[heroIndex].kicker;
+  document.getElementById('heroTitle').textContent = heroTexts[heroIndex].title;
+  document.getElementById('heroDescription').textContent = heroTexts[heroIndex].description;
+  document.getElementById('slideCount').textContent =
+    String(heroIndex + 1).padStart(2,'0') + ' / 03';
+
+  const progress = document.getElementById('slideProgress');
+  progress.classList.remove('play');
+  void progress.offsetWidth;
+  progress.classList.add('play');
+}
+
+showHeroSlide(0);
+setInterval(() => showHeroSlide(heroIndex + 1), HERO_DURATION);
+
+
+/* REUSABLE FADE SLIDESHOW */
+
+function createFadeSlideshow(options) {
+  const slides = [...options.container.querySelectorAll('.fade-slide')];
+  const count = document.getElementById(options.countId);
+  const progress = document.getElementById(options.progressId);
+  let index = 0;
+  let timer;
+
+  function show(nextIndex) {
+    slides.forEach(slide => slide.classList.remove('active'));
+
+    index = (nextIndex + slides.length) % slides.length;
+    slides[index].classList.add('active');
+
+    if (count) {
+      count.textContent =
+        String(index + 1).padStart(2,'0') + ' / ' +
+        String(slides.length).padStart(2,'0');
+    }
+
+    if (progress) {
+      progress.classList.remove('play');
+      void progress.offsetWidth;
+      progress.classList.add('play');
+    }
+
+    if (options.onChange) options.onChange(index);
+  }
+
+  function start() {
+    clearInterval(timer);
+    timer = setInterval(() => show(index + 1), options.duration || 5500);
+  }
+
+  show(0);
+  start();
+
+  return {
+    show,
+    stop: () => clearInterval(timer),
+    start
+  };
+}
+
+
+/* AMENITIES SLIDESHOW + 5 THUMBNAIL CARDS */
+
+const amenityCards = [...document.querySelectorAll('#amenityCards .amenity-card')];
+
+const amenitySlideshow = createFadeSlideshow({
+  container: document.getElementById('amenityShow'),
+  countId: 'amenityCount',
+  progressId: 'amenityProgress',
+  duration: 5500,
+  onChange: index => {
+    amenityCards.forEach((card, i) => {
+      card.classList.toggle('active', i === index);
+    });
+  }
+});
+
+amenityCards.forEach((card, index) => {
+  card.addEventListener('click', () => {
+    amenitySlideshow.show(index);
+    amenitySlideshow.start();
+  });
+});
+
+
+/* LOCATION SLIDESHOW */
+
+const locationDots = [...document.querySelectorAll('.location-dot')];
+
+const locationSlideshow = createFadeSlideshow({
+  container: document.getElementById('locationShow'),
+  countId: 'locationCount',
+  progressId: 'locationProgress',
+  duration: 5000,
+  onChange: index => {
+    locationDots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
+});
+
+locationDots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    locationSlideshow.show(index);
+    locationSlideshow.start();
+  });
+});
+
+
+/* REVEAL ON SCROLL */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
+});
+
+
+/* IMAGE LIGHTBOX */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+
+document.querySelectorAll('.zoomable').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImage.src = img.src;
+    lightbox.classList.add('open');
+  });
+});
+
+document.getElementById('closeLightbox').addEventListener('click', () => {
+  lightbox.classList.remove('open');
+});
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) lightbox.classList.remove('open');
+});
+
+
+/* INQUIRY POPUP */
+
+const inquiryModal = document.getElementById('inquiryModal');
+const inquiryFormView = document.getElementById('inquiryFormView');
+const thankYouView = document.getElementById('thankYouView');
+const inquiryForm = document.getElementById('inquiryForm');
+
+function openInquiry() {
+  if (thankYouView.classList.contains('show')) {
+    thankYouView.classList.remove('show');
+    inquiryFormView.style.display = '';
+  }
+
+  inquiryModal.classList.add('open');
+  inquiryModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => {
+    inquiryForm.querySelector('input[name="name"]').focus();
+  }, 100);
+}
+
+function closeInquiry() {
+  inquiryModal.classList.remove('open');
+  inquiryModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-open-inquiry]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    openInquiry();
+  });
+});
+
+document.getElementById('closeInquiry').addEventListener('click', closeInquiry);
+document.getElementById('thankYouClose').addEventListener('click', closeInquiry);
+
+inquiryModal.addEventListener('click', event => {
+  if (event.target === inquiryModal) closeInquiry();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && inquiryModal.classList.contains('open')) {
+    closeInquiry();
+  }
+});
+
+
+/* SEND INQUIRY THROUGH GOOGLE APPS SCRIPT */
+
+inquiryForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById('submitButton');
+  const status = document.getElementById('formStatus');
+
+  const data = Object.fromEntries(
+    new FormData(inquiryForm).entries()
+  );
+
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  status.textContent = '';
+
+  google.script.run
+    .withSuccessHandler(response => {
+      inquiryForm.reset();
+      inquiryFormView.style.display = 'none';
+      thankYouView.classList.add('show');
+
+      button.disabled = false;
+      button.textContent = 'Send an inquiry ↗';
+    })
+    .withFailureHandler(error => {
+      status.textContent =
+        error.message || 'Unable to send. Please try again.';
+
+      button.disabled = false;
+      button.textContent = 'Send an inquiry ↗';
+    })
+    .sendInquiry(data);
+});
+
+</script>
+
+</body>
+</html>
