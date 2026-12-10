@@ -1060,9 +1060,11 @@ document.addEventListener('keydown', event => {
 });
 
 
-/* SEND INQUIRY THROUGH GOOGLE APPS SCRIPT */
+/* SEND INQUIRY TO GOOGLE APPS SCRIPT WEB APP (WORKS ON VERCEL + APPS SCRIPT) */
 
-inquiryForm.addEventListener('submit', function(event) {
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfJScg3mOh2QgRmuEtCI7GoCHCcRgu3SJeQO9ryrOjXiHLs2vQp2KR0_8CozxjUY5M9w/exec";
+
+inquiryForm.addEventListener('submit', async function(event) {
   event.preventDefault();
 
   const button = document.getElementById('submitButton');
@@ -1076,23 +1078,40 @@ inquiryForm.addEventListener('submit', function(event) {
   button.textContent = 'Sending...';
   status.textContent = '';
 
-  google.script.run
-    .withSuccessHandler(response => {
-      inquiryForm.reset();
-      inquiryFormView.style.display = 'none';
-      thankYouView.classList.add('show');
+  const onSuccess = () => {
+    inquiryForm.reset();
+    inquiryFormView.style.display = 'none';
+    thankYouView.classList.add('show');
+    button.disabled = false;
+    button.textContent = 'Send an inquiry ↗';
+  };
 
-      button.disabled = false;
-      button.textContent = 'Send an inquiry ↗';
-    })
-    .withFailureHandler(error => {
-      status.textContent =
-        error.message || 'Unable to send. Please try again.';
+  const onError = (msg) => {
+    status.textContent = msg || 'Unable to send. Please try again.';
+    button.disabled = false;
+    button.textContent = 'Send an inquiry ↗';
+  };
 
-      button.disabled = false;
-      button.textContent = 'Send an inquiry ↗';
-    })
-    .sendInquiry(data);
+  if (window.google && google.script && google.script.run) {
+    google.script.run
+      .withSuccessHandler(onSuccess)
+      .withFailureHandler(err => onError(err.message))
+      .sendInquiry(data);
+    return;
+  }
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
+
+    onSuccess();
+  } catch (error) {
+    onError('Unable to send. Please check your connection and try again.');
+  }
 });
 
 </script>
