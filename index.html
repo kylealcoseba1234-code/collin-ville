@@ -30,7 +30,7 @@ button{cursor:pointer}
 .section{padding:110px 0}
 .kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--olive);font-weight:700}
 .heading{font:400 clamp(38px,5.3vw,72px)/1.08 'Playfair Display',serif;letter-spacing:-1.5px}
-.copy{font-size:14px;line-height:1.95;color:var(--muted);max-width:500px}
+.copy{font-size:14px;line-height:1.95;color:var(--muted);max-width:540px}
 .photo{overflow:hidden;background:#d8d4c9}
 .photo img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .photo:hover img{transform:scale(1.035)}
@@ -144,6 +144,21 @@ button{cursor:pointer}
 .model-info span{font-size:12px;color:var(--muted)}
 .model-info strong{font-size:15px;color:var(--ink);display:block;margin-bottom:5px}
 
+/* INTERIORS */
+
+.interiors{background:#e7e4da}
+.interior-head{max-width:690px;margin-bottom:40px}
+.interior-gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:13px}
+.interior-gallery .photo{height:390px}
+.interior-note{font-size:10px;color:var(--muted);margin-top:17px}
+
+/* WALKTHROUGH VIDEO */
+
+.video-section{background:var(--paper)}
+.video-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#1b1d18;overflow:hidden;border:1px solid var(--line)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 /* FLOOR PLANS */
 
 .plans{background:#292c25;color:white}
@@ -157,28 +172,46 @@ button{cursor:pointer}
 .plan-card p{font-size:11px;color:var(--muted);margin:0 8px 10px}
 .plan-disclaimer{font-size:11px;line-height:1.8;color:#c1c2b8;margin-top:25px}
 
-/* INTERIORS */
+/* TOTAL CONTRACT PRICE & SAMPLE COMPUTATION */
 
-.interior-head{max-width:690px;margin-bottom:40px}
-.interior-gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:13px}
-.interior-gallery .photo{height:390px}
-.interior-note{font-size:10px;color:var(--muted);margin-top:17px}
+.tcp-section{background:var(--paper)}
+.tcp-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}
+.tcp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tcp-card{background:#e7e4da;border:1px solid var(--line);padding:38px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.tcp-badge{display:inline-block;background:var(--olive);color:white;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;margin-bottom:16px}
+.tcp-title{font:400 34px 'Playfair Display',serif;margin-bottom:6px}
+.tcp-price-box{margin:22px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tcp-price-box strong{font:400 clamp(34px,3.8vw,46px)/1.1 'Playfair Display',serif;display:block;margin-top:6px;color:var(--ink)}
+.tcp-terms{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+.tcp-term-box{background:var(--paper);padding:18px 18px;border-left:2px solid var(--olive)}
+.tcp-term-box h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.tcp-term-box p{font-size:12.5px;line-height:1.75;color:var(--ink)}
+.tcp-term-box span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.tcp-specs{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:24px}
+.tcp-btn{display:inline-flex;align-items:center;justify-content:space-between;background:var(--ink);color:white;padding:15px 22px;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;border:1px solid var(--ink);transition:.3s}
+.tcp-btn:hover{background:transparent;color:var(--ink)}
 
-/* LOCATION SLIDESHOW */
+/* LOCATION COLLAGE */
 
 .location{background:#e7e4da}
-.location-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;align-items:center}
-.location-show{height:570px}
-.location-copy .heading{margin:22px 0}
-.location-description{font-size:13px;line-height:1.9;color:var(--muted);margin-top:15px;max-width:480px}
-.location-dots{display:flex;gap:9px;margin-top:25px}
-.location-dot{width:7px;height:7px;border:0;border-radius:50%;background:#bcb8ad;padding:0}
-.location-dot.active{background:var(--olive);transform:scale(1.25)}
-.location-caption{position:absolute;z-index:2;left:7%;right:7%;bottom:9%;color:white}
-.location-caption .kicker{color:#e2ddc9}
-.location-caption h3{font:400 36px 'Playfair Display',serif;margin:12px 0 5px}
-.location-caption p{font-size:11px;letter-spacing:1px;color:#e8e7df}
-.map-link{display:inline-block;margin-top:25px;border-bottom:1px solid var(--olive);padding-bottom:7px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.location-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:end;margin-bottom:46px}
+.location-intro .heading{margin:20px 0 0}
+.location-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:42px}
+.highlight-pill{background:var(--paper);padding:20px 22px;border-left:2px solid var(--olive)}
+.highlight-pill strong{display:block;font:400 20px 'Playfair Display',serif;margin-bottom:6px;color:var(--ink)}
+.highlight-pill p{font-size:12px;line-height:1.7;color:var(--muted)}
+.location-collage{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.place-card{position:relative;overflow:hidden;background:#d4d0c6;min-height:310px;grid-column:span 4}
+.place-card.featured{grid-column:span 6;min-height:380px}
+.place-card img{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.place-card:hover img{transform:scale(1.04)}
+.place-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(17,20,16,.84))}
+.place-caption{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:white}
+.place-caption .kicker{color:#e2ddc9;font-size:9px;margin-bottom:8px}
+.place-caption h3{font:400 26px/1.18 'Playfair Display',serif;margin-bottom:6px}
+.place-card.featured .place-caption h3{font-size:32px}
+.place-caption p{font-size:12px;line-height:1.65;color:#e8e7df}
+.map-link{display:inline-block;margin-top:32px;border-bottom:1px solid var(--olive);padding-bottom:7px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
 
 /* CLOSING */
 
@@ -225,6 +258,8 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
 
 @media(max-width:950px){
  .amenity-grid{grid-template-columns:repeat(3,1fr)}
+ .tcp-grid{grid-template-columns:1fr}
+ .place-card,.place-card.featured{grid-column:span 6}
 }
 
 @media(max-width:800px){
@@ -232,26 +267,27 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
  .hero{padding:25px 7%}
  .hero-copy{margin-left:0;margin-bottom:35px}
  .hero h1{font-size:clamp(44px,10.5vw,72px)}
- .intro,.community-layout,.location-layout{grid-template-columns:1fr;gap:35px}
+ .intro,.community-layout,.location-intro{grid-template-columns:1fr;gap:28px}
  .intro-image,.community-large{height:430px}
  .story-grid{gap:20px}
  .story-card:nth-child(2){margin-top:70px}
  .story-image{height:320px}
  .wide-story{height:600px}
- .amenity-head,.plans-head{display:block}
- .amenity-head .copy,.plans-head .copy{margin-top:20px}
+ .amenity-head,.plans-head,.video-head,.tcp-head{display:block}
+ .amenity-head .copy,.plans-head .copy,.video-head .copy,.tcp-head .copy{margin-top:20px}
  .amenity-show{height:470px}
  .model-gallery .photo{height:320px}
  .plan-card img{height:320px}
  .interior-gallery{grid-template-columns:1fr 1fr}
  .interior-gallery .photo{height:260px}
- .location-show{height:440px}
+ .location-highlights{grid-template-columns:1fr}
 }
 
 @media(max-width:600px){
- .form{grid-template-columns:1fr}
+ .form,.tcp-terms{grid-template-columns:1fr}
  .form input,.form select,.form textarea,.form button,.form .status{grid-column:1}
  .inquiry-panel{padding:34px 24px}
+ .place-card,.place-card.featured{grid-column:span 12;min-height:290px}
 }
 
 @media(max-width:500px){
@@ -272,8 +308,6 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
  .plan-card img{height:280px}
  .interior-gallery{grid-template-columns:1fr 1fr}
  .interior-gallery .photo{height:180px}
- .location-show{height:380px}
- .location-caption h3{font-size:28px}
  footer{display:block}
  footer small:last-child{margin-top:20px}
 }
@@ -545,8 +579,8 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
       <div class="kicker">GET TO KNOW THE HOMES</div>
       <h2 class="heading">A closer look at the homes of Collin Ville.</h2>
       <p class="copy" style="margin-top:20px">
-        Every family has a different idea of home. Explore the available
-        model references and see which layout might work for your everyday life.
+        Every family has a different idea of home. Explore our featured
+        house models and see which layout fits your everyday routine.
       </p>
     </div>
 
@@ -554,11 +588,11 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
       <div class="model-top">
         <div>
           <div class="model-name">Jenica Model</div>
-          <div class="model-sub">Single-attached · Two-storey</div>
+          <div class="model-sub">Single-attached · Two-storey · Move-in ready</div>
         </div>
         <div class="model-price">
-          <div class="kicker">MODEL 01 · REFERENCE PRICE</div>
-          <strong>₱2.85M – ₱5.96M</strong>
+          <div class="kicker">MODEL 01 · TOTAL CONTRACT PRICE</div>
+          <strong>₱5,900,000</strong>
         </div>
       </div>
 
@@ -572,25 +606,24 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
       </div>
 
       <div class="model-info">
-        <div><strong>₱2.85M – ₱5.96M</strong><span>Indicative listing price</span></div>
+        <div><strong>₱5.9M</strong><span>Total Contract Price</span></div>
         <div><strong>50 sqm</strong><span>Reported floor area</span></div>
         <div><strong>60 sqm</strong><span>Reported lot area</span></div>
         <div><strong>2</strong><span>Bedrooms</span></div>
         <div><strong>2</strong><span>Toilet & bath</span></div>
+        <div><strong>1</strong><span>Carport w/ fence & gate</span></div>
       </div>
-
-      <p class="source-note">Historical and resale listing price range. Please inquire for current TCP, payment terms, and unit availability.</p>
     </article>
 
     <article class="model reveal">
       <div class="model-top">
         <div>
           <div class="model-name">Joey Model</div>
-          <div class="model-sub">Single-attached · Trellis option</div>
+          <div class="model-sub">Single-attached · Trellis option · Pre-selling</div>
         </div>
         <div class="model-price">
-          <div class="kicker">MODEL 02 · REFERENCE PRICE</div>
-          <strong>₱2.93M – ₱3.65M</strong>
+          <div class="kicker">MODEL 02 · TOTAL CONTRACT PRICE</div>
+          <strong>₱9,800,000</strong>
         </div>
       </div>
 
@@ -604,56 +637,20 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
       </div>
 
       <div class="model-info">
-        <div><strong>₱2.93M – ₱3.65M</strong><span>Indicative listing price</span></div>
+        <div><strong>₱9.8M</strong><span>Total Contract Price</span></div>
         <div><strong>60 sqm</strong><span>Reported floor area</span></div>
         <div><strong>60 sqm</strong><span>Reported lot area</span></div>
-        <div><strong>2</strong><span>Bedrooms in listing</span></div>
-        <div><strong>2</strong><span>Toilet & bath in listing</span></div>
+        <div><strong>2</strong><span>Bedrooms</span></div>
+        <div><strong>2</strong><span>Toilet & bath</span></div>
       </div>
-
-      <p class="source-note">Historical and resale listing price range. Model variants, current TCP, and actual unit details should be verified.</p>
     </article>
 
   </div>
 </section>
 
-<!-- FLOOR PLANS -->
+<!-- INTERIOR INSPIRATION (MOVED ABOVE VIDEO & FLOOR PLANS) -->
 
-<section class="section plans" id="floorplans">
-  <div class="wrap">
-    <div class="plans-head reveal">
-      <div>
-        <div class="kicker">SEE HOW THE SPACE COMES TOGETHER</div>
-        <h2 class="heading" style="margin-top:20px">A look at the floor plans.</h2>
-      </div>
-      <p class="copy">Explore the photographed original plan boards for the Jenica and Joey models.</p>
-    </div>
-
-    <div class="plan-grid">
-      <div class="plan-card reveal">
-        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1Z0BcPVP8PuXODhj8oRRFwYYOl7YqEV4i=w1400" alt="Jenica model floor plan">
-        <h3>Jenica B Model</h3>
-        <p>Ask for the latest ground floor and second floor layout.</p>
-      </div>
-
-      <div class="plan-card reveal">
-        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1UT8wLqSs15YBzLyYgwaSeE7P7XhhyphW=w1400" alt="Joey model floor plan">
-        <h3>Joey B Model</h3>
-        <p>Ask for the latest ground floor and second floor layout.</p>
-      </div>
-    </div>
-
-    <p class="plan-disclaimer">
-      Floor plan images are from historical listing materials.
-      Confirm dimensions and actual deliverables with the developer
-      before making a purchase decision.
-    </p>
-  </div>
-</section>
-
-<!-- INTERIOR INSPIRATION -->
-
-<section class="section">
+<section class="section interiors">
   <div class="wrap">
     <div class="interior-head reveal">
       <div class="kicker">PICTURE YOUR EVERYDAY LIFE</div>
@@ -680,88 +677,267 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
   </div>
 </section>
 
-<!-- LOCATION: AUTOMATIC FADE SLIDESHOW -->
+<!-- PROJECT WALKTHROUGH VIDEO (BEFORE FLOOR PLANS) -->
+
+<section class="section video-section" id="walkthrough">
+  <div class="wrap">
+    <div class="video-head reveal">
+      <div>
+        <div class="kicker">TAKE A QUICK LOOK AROUND</div>
+        <h2 class="heading" style="margin-top:20px">See what everyday life feels like here.</h2>
+      </div>
+      <p class="copy">
+        Watch a quick walkthrough of the community and get a feel for the space before diving into the floor layouts.
+      </p>
+    </div>
+
+    <div class="video-frame reveal">
+      <iframe
+        src="https://drive.google.com/file/d/1ty_x929I13QbHruMXplDxOKWLSSNpiGQ/preview"
+        title="Collin Ville Kawit Walkthrough Video"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FLOOR PLANS -->
+
+<section class="section plans" id="floorplans">
+  <div class="wrap">
+    <div class="plans-head reveal">
+      <div>
+        <div class="kicker">SEE HOW THE SPACE COMES TOGETHER</div>
+        <h2 class="heading" style="margin-top:20px">A look at the floor plans.</h2>
+      </div>
+      <p class="copy">Explore the photographed original plan boards for the Jenica and Joey models. Click any plan to enlarge.</p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-card reveal">
+        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1Z0BcPVP8PuXODhj8oRRFwYYOl7YqEV4i=w1400" alt="Jenica model floor plan">
+        <h3>Jenica B Model</h3>
+        <p>Ask for the latest ground floor and second floor layout.</p>
+      </div>
+
+      <div class="plan-card reveal">
+        <img class="zoomable" src="https://lh3.googleusercontent.com/d/1UT8wLqSs15YBzLyYgwaSeE7P7XhhyphW=w1400" alt="Joey model floor plan">
+        <h3>Joey B Model</h3>
+        <p>Ask for the latest ground floor and second floor layout.</p>
+      </div>
+    </div>
+
+    <p class="plan-disclaimer">
+      Floor plan images are from historical listing materials.
+      Confirm dimensions and actual deliverables with the developer
+      before making a purchase decision.
+    </p>
+  </div>
+</section>
+
+<!-- TOTAL CONTRACT PRICE & SAMPLE COMPUTATION -->
+
+<section class="section tcp-section" id="pricing">
+  <div class="wrap">
+    <div class="tcp-head reveal">
+      <div>
+        <div class="kicker">INVESTMENT & PAYMENT OPTIONS</div>
+        <h2 class="heading" style="margin-top:20px">Total Contract Price &amp; sample terms.</h2>
+      </div>
+      <p class="copy">
+        Here's a clear look at the current Total Contract Price and flexible financing options for our Jenica and Joey models so you can plan your budget with confidence.
+      </p>
+    </div>
+
+    <div class="tcp-grid">
+
+      <!-- JENICA MODEL TCP -->
+      <article class="tcp-card reveal">
+        <div>
+          <span class="tcp-badge">Move-In Ready</span>
+          <h3 class="tcp-title">Jenica Model</h3>
+          <p class="tcp-specs">2 Bedrooms · 2 Toilet &amp; Bath · 1 Carport · With Fence &amp; Gate</p>
+
+          <div class="tcp-price-box">
+            <div class="kicker">TOTAL CONTRACT PRICE</div>
+            <strong>₱5,900,000</strong>
+            <span style="font-size:12px;color:var(--muted);display:block;margin-top:6px;">Reservation Fee: ₱50,000</span>
+          </div>
+
+          <div class="tcp-terms">
+            <div class="tcp-term-box">
+              <h4>Bank Financing (10/10/80)</h4>
+              <p><strong>₱36,000 / mo</strong> for 20 yrs</p>
+              <span>10% Spot DP: ₱511,775.00</span>
+              <span>10% DP (12 mos): ₱49,000/mo</span>
+              <span>Req. Income: ₱105,000/mo</span>
+            </div>
+
+            <div class="tcp-term-box">
+              <h4>In-House Financing</h4>
+              <p><strong>₱57,000 / mo</strong> for 15 yrs</p>
+              <span>20% DP (12 mos): ₱95,000/mo</span>
+              <span>Req. Income: ₱165,000/mo</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="tcp-btn" data-open-inquiry data-interest="Jenica Model">
+          Request Jenica Computation <span>↗</span>
+        </a>
+      </article>
+
+      <!-- JOEY MODEL TCP -->
+      <article class="tcp-card reveal">
+        <div>
+          <span class="tcp-badge">Pre-Selling</span>
+          <h3 class="tcp-title">Joey Model</h3>
+          <p class="tcp-specs">Single-Attached · 60 sqm Floor Area · 60 sqm Lot Area · Trellis Option</p>
+
+          <div class="tcp-price-box">
+            <div class="kicker">TOTAL CONTRACT PRICE</div>
+            <strong>₱9,800,000</strong>
+            <span style="font-size:12px;color:var(--muted);display:block;margin-top:6px;">Reservation Fee: ₱50,000</span>
+          </div>
+
+          <div class="tcp-terms">
+            <div class="tcp-term-box">
+              <h4>20% Downpayment</h4>
+              <p><strong>₱80,000 / mo</strong> for 12 mos</p>
+              <span>Easy staggered monthly equity while unit is under construction.</span>
+            </div>
+
+            <div class="tcp-term-box">
+              <h4>In-House Financing</h4>
+              <p><strong>₱94,000 / mo</strong> for 15 yrs</p>
+              <span>Req. Income: ₱273,000/mo</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="tcp-btn" data-open-inquiry data-interest="Joey Model">
+          Request Joey Computation <span>↗</span>
+        </a>
+      </article>
+
+    </div>
+
+    <p class="source-note">
+      Sample computations are indicative and subject to change without prior notice. Exact monthly amortizations, bank rates, and misc. fees will be provided in your official quotation.
+    </p>
+  </div>
+</section>
+
+<!-- LOCATION COLLAGE -->
 
 <section class="section location" id="location">
-  <div class="wrap location-layout">
+  <div class="wrap">
 
-    <div class="location-show fade-show reveal" id="locationShow">
-
-      <div class="fade-slide active">
-        <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=85" alt="Shopping mall lifestyle">
-        <div class="fade-overlay"></div>
-        <div class="location-caption">
-          <div class="kicker">SHOPPING & DINING</div>
-          <h3>Ayala Malls Evo City</h3>
-          <p>AN ESTABLISHED DESTINATION IN KAWIT</p>
-        </div>
+    <div class="location-intro reveal">
+      <div>
+        <div class="kicker">AROUND KAWIT, CAVITE</div>
+        <h2 class="heading">Keep the places you need within reach.</h2>
       </div>
-
-      <div class="fade-slide">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Dining and lifestyle destination">
-        <div class="fade-overlay"></div>
-        <div class="location-caption">
-          <div class="kicker">SHOPPING & ESSENTIALS</div>
-          <h3>Mana Town Center</h3>
-          <p>LOCAL RETAIL AND EVERYDAY STOPS</p>
-        </div>
-      </div>
-
-      <div class="fade-slide">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Retail and shopping">
-        <div class="fade-overlay"></div>
-        <div class="location-caption">
-          <div class="kicker">RETAIL & SERVICES</div>
-          <h3>Lokal Mall Kawit</h3>
-          <p>ANOTHER LOCAL DESTINATION</p>
-        </div>
-      </div>
-
-      <div class="fade-slide">
-        <img src="https://lh3.googleusercontent.com/d/1WV6F34i7y5ZF6LVRuKPDi6e40QEVdyL3=w1200" alt="Aguinaldo Shrine">
-        <div class="fade-overlay"></div>
-        <div class="location-caption">
-          <div class="kicker">HISTORY & HERITAGE</div>
-          <h3>Aguinaldo Shrine</h3>
-          <p>A LANDMARK IN KAWIT, CAVITE</p>
-        </div>
-      </div>
-
-      <div class="fade-slide">
-        <img src="https://lh3.googleusercontent.com/d/1qRg96UP8Jn9X-QbkKOlcPU90WixQ-Tqu=w1200" alt="St. Mary Magdalene Church">
-        <div class="fade-overlay"></div>
-        <div class="location-caption">
-          <div class="kicker">HERITAGE & WORSHIP</div>
-          <h3>St. Mary Magdalene Church</h3>
-          <p>A HISTORIC KAWIT LANDMARK</p>
-        </div>
-      </div>
-
-      <div class="fade-count" id="locationCount">01 / 05</div>
-      <div class="fade-progress"><span id="locationProgress"></span></div>
-    </div>
-
-    <div class="location-copy reveal">
-      <div class="kicker">AROUND KAWIT, CAVITE</div>
-      <h2 class="heading">Keep the places you need within reach.</h2>
-      <p class="location-description">
-        Collin Ville is located in Batong Dalig, Kawit,
-        along the Centennial Road corridor. Get to know
-        some established destinations around the municipality.
+      <p class="copy">
+        Sitting right off Centennial Road in Batong Dalig, Kawit, Collin Ville puts you in one of Cavite's closest and easiest-to-reach spots from Metro Manila. Whether it's a quick weekday commute via CAVITEX, a weekend mall run, or an urgent trip to the hospital, everything your family counts on is just minutes away.
       </p>
-
-      <div class="location-dots" id="locationDots">
-        <button type="button" class="location-dot active" aria-label="Show Evo City"></button>
-        <button type="button" class="location-dot" aria-label="Show Mana Town Center"></button>
-        <button type="button" class="location-dot" aria-label="Show Lokal Mall"></button>
-        <button type="button" class="location-dot" aria-label="Show Aguinaldo Shrine"></button>
-        <button type="button" class="location-dot" aria-label="Show St. Mary Magdalene Church"></button>
-      </div>
-
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Collin+Ville+Batong+Dalig+Kawit+Cavite" target="_blank" rel="noopener">
-        Explore Collin Ville on Google Maps ↗
-      </a>
     </div>
+
+    <div class="location-highlights reveal">
+      <div class="highlight-pill">
+        <strong>Minutes to Metro Manila</strong>
+        <p>One of Cavite's closest gateways to Manila, MOA, and NAIA via CAVITEX and Centennial Road—cutting down daily travel stress.</p>
+      </div>
+      <div class="highlight-pill">
+        <strong>~10 Mins to Hospital Care</strong>
+        <p>Quick access to nearby medical centers like Kawit Kalayaan Hospital and San Pedro Calungsod Medical Center when emergencies happen.</p>
+      </div>
+      <div class="highlight-pill">
+        <strong>Everyday Convenience</strong>
+        <p>Malls, groceries, parishes, municipal services, and police assistance are all right around the neighborhood.</p>
+      </div>
+    </div>
+
+    <div class="location-collage reveal">
+
+      <article class="place-card featured">
+        <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1200&q=85" alt="Ayala Malls Evo City">
+        <div class="place-caption">
+          <div class="kicker">SHOPPING, DINING &amp; CAVITEX ACCESS</div>
+          <h3>Ayala Malls Evo City</h3>
+          <p>Modern dining, groceries, and open-air spaces just minutes away—right near the CAVITEX gateway to Metro Manila.</p>
+        </div>
+      </article>
+
+      <article class="place-card featured">
+        <img src="https://lh3.googleusercontent.com/d/1WV6F34i7y5ZF6LVRuKPDi6e40QEVdyL3=w1200" alt="Aguinaldo Shrine">
+        <div class="place-caption">
+          <div class="kicker">HERITAGE &amp; SUNDAY STROLLS</div>
+          <h3>Aguinaldo Shrine</h3>
+          <p>An iconic Kawit landmark right down the road—great for relaxed weekend family walks and a sense of local pride.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://lh3.googleusercontent.com/d/1KWHhjXtbchCndUIY2Ps0Ss33dzux__mT=w1200" alt="Kawit Municipal Hall">
+        <div class="place-caption">
+          <div class="kicker">GOVERNMENT &amp; CIVIC SERVICES</div>
+          <h3>Kawit Municipal Hall</h3>
+          <p>Handle permits, local documents, and civic errands quickly without having to drive far from home.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://lh3.googleusercontent.com/d/1Q_DqRuhPH-i3nDGdqxRqmLMQYBgaLjpM=w1200" alt="Kawit Municipal Police Station">
+        <div class="place-caption">
+          <div class="kicker">SAFETY &amp; EMERGENCY RESPONSE</div>
+          <h3>Kawit Municipal Police Station</h3>
+          <p>Nearby police presence plus ~10-minute access to local hospitals give your family real peace of mind day and night.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://lh3.googleusercontent.com/d/1nTn4Rd_dmJFGafM49c2y_-kSocOHUG7J=w1200" alt="Parish of St. Mary">
+        <div class="place-caption">
+          <div class="kicker">FAITH &amp; COMMUNITY</div>
+          <h3>Parish of St. Mary</h3>
+          <p>A welcoming neighborhood parish nearby for Sunday Masses, family milestones, and quiet moments of prayer.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://lh3.googleusercontent.com/d/1qRg96UP8Jn9X-QbkKOlcPU90WixQ-Tqu=w1200" alt="St. Mary Magdalene Church">
+        <div class="place-caption">
+          <div class="kicker">HISTORIC WORSHIP</div>
+          <h3>St. Mary Magdalene Church</h3>
+          <p>One of Cavite's most beloved historic churches, right at the heart of Kawit's town center.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Mana Town Center">
+        <div class="place-caption">
+          <div class="kicker">QUICK ERRANDS &amp; DINING</div>
+          <h3>Mana Town Center</h3>
+          <p>Convenient neighborhood stop for coffee, casual family dinners, and daily household essentials.</p>
+        </div>
+      </article>
+
+      <article class="place-card">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Lokal Mall Kawit">
+        <div class="place-caption">
+          <div class="kicker">RETAIL &amp; EVERYDAY SERVICES</div>
+          <h3>Lokal Mall Kawit</h3>
+          <p>Easy access to supermarkets, banks, and everyday services along the Centennial Road corridor.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Collin+Ville+Batong+Dalig+Kawit+Cavite" target="_blank" rel="noopener">
+      Explore Collin Ville on Google Maps ↗
+    </a>
 
   </div>
 </section>
@@ -793,7 +969,7 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
         <input name="email" type="email" placeholder="Email address" required>
         <input name="phone" type="tel" placeholder="Contact number">
 
-        <select name="interest">
+        <select name="interest" id="interestSelect">
           <option value="">What would you like to know?</option>
           <option>Jenica Model</option>
           <option>Joey Model</option>
@@ -833,7 +1009,7 @@ footer small{display:block;font-size:9px;letter-spacing:2px;color:#aaa99e;margin
 
 <script>
 
-/* HERO AUTOMATIC SLIDESHOW */
+/* HERO AUTOMATIC SLIDESHOW (2 SECONDS) */
 
 const heroSlides = [...document.querySelectorAll('.hero-slide')];
 
@@ -950,30 +1126,6 @@ amenityCards.forEach((card, index) => {
 });
 
 
-/* LOCATION SLIDESHOW */
-
-const locationDots = [...document.querySelectorAll('.location-dot')];
-
-const locationSlideshow = createFadeSlideshow({
-  container: document.getElementById('locationShow'),
-  countId: 'locationCount',
-  progressId: 'locationProgress',
-  duration: 5000,
-  onChange: index => {
-    locationDots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
-  }
-});
-
-locationDots.forEach((dot, index) => {
-  dot.addEventListener('click', () => {
-    locationSlideshow.show(index);
-    locationSlideshow.start();
-  });
-});
-
-
 /* REVEAL ON SCROLL */
 
 const revealObserver = new IntersectionObserver(entries => {
@@ -1017,11 +1169,16 @@ const inquiryModal = document.getElementById('inquiryModal');
 const inquiryFormView = document.getElementById('inquiryFormView');
 const thankYouView = document.getElementById('thankYouView');
 const inquiryForm = document.getElementById('inquiryForm');
+const interestSelect = document.getElementById('interestSelect');
 
-function openInquiry() {
+function openInquiry(preselectedInterest) {
   if (thankYouView.classList.contains('show')) {
     thankYouView.classList.remove('show');
     inquiryFormView.style.display = '';
+  }
+
+  if (preselectedInterest && interestSelect) {
+    interestSelect.value = preselectedInterest;
   }
 
   inquiryModal.classList.add('open');
@@ -1042,7 +1199,7 @@ function closeInquiry() {
 document.querySelectorAll('[data-open-inquiry]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
-    openInquiry();
+    openInquiry(link.getAttribute('data-interest'));
   });
 });
 
